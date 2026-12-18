@@ -129,7 +129,7 @@ export async function POST(req: Request) {
       rows.push({
         company_id: cid, txn_date: e.date, amount: e.amount, direction: e.direction === "IN" ? "in" : "out",
         entry_type: "money", mode, account_id: pick(mode), project_id: await projectId(e.project),
-        party_id: e.partyKind === "WORKER" || e.partyKind === "VENDOR" ? await partyId(String(e.partyName || ""), e.partyKind) : null,
+        party_id: e.partyKind === "WORKER" || e.partyKind === "VENDOR" || e.partyKind === "CLIENT" ? await partyId(String(e.partyName || ""), e.partyKind) : null,
         reference: String(e.externalId), notes: ["IH Ledger", who, e.note].filter(Boolean).join(" · ").slice(0, 500),
         source: "manual", status: "confirmed", is_approximate: false,
       });
